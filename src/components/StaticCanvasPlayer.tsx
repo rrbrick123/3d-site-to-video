@@ -104,11 +104,34 @@ export function StaticCanvasPlayer({ reel, seekTarget, onTimeUpdate }: StaticCan
     if (isMutedRef.current || !('speechSynthesis' in window)) return;
     if (spokenKeyRef.current === key) return;
     spokenKeyRef.current = key;
-    window.speechSynthesis.cancel();
+    const synth = window.speechSynthesis;
+    synth.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.rate = 1.05;
-    utter.pitch = 0.98;
-    window.speechSynthesis.speak(utter);
+
+    // Prefer clear, natural English explainer/teacher voices when available
+    const voices = synth.getVoices();
+    const preferredOrder = [
+      'Aria',
+      'Jenny',
+      'Google US English',
+      'Google UK English Female',
+      'Samantha',
+      'Karen',
+      'Daniel',
+      'Serena',
+      'Natural',
+    ];
+    const englishVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
+    let chosen: SpeechSynthesisVoice | undefined;
+    for (const token of preferredOrder) {
+      chosen = englishVoices.find((v) => v.name.includes(token));
+      if (chosen) break;
+    }
+    utter.voice = chosen ?? englishVoices[0] ?? null;
+    utter.lang = chosen?.lang ?? 'en-US';
+    utter.rate = 0.96;
+    utter.pitch = 1.04;
+    synth.speak(utter);
   }, []);
 
   const drawFrame = useCallback(

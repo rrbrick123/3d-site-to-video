@@ -301,7 +301,8 @@ export async function synthesizeSpeechWav(text: string): Promise<Buffer> {
           annotations: [
             {
               type: 'speech_metadata',
-              style: 'Clear, calm, concise engineering documentary narrator, natural brisk pace',
+              style:
+                'Warm, clear, friendly science teacher and visual explainer. Engaging, approachable, and patient, with natural emphasis on key words and an easy-to-follow conversational pace.',
             },
           ],
         },
@@ -311,7 +312,7 @@ export async function synthesizeSpeechWav(text: string): Promise<Buffer> {
         speech_config: [
           {
             language: 'en-US',
-            voice: 'Charon',
+            voice: 'Kore',
           },
         ],
       },
