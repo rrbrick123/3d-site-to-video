@@ -594,6 +594,294 @@ const BLUEPRINTS: StaticBlueprint[] = [
       },
     ],
   },
+  {
+    id: 'air-conditioner',
+    aliases: ['air conditioner', 'air conditioning', 'ac unit', 'ac', 'split ac', 'hvac'],
+    title: 'Air Conditioner',
+    tagline: 'Moving indoor heat outside with refrigerant',
+    category: 'Thermal Systems',
+    shortAnswer:
+      'An air conditioner does not make cold air out of nothing—it pumps heat from inside your room to the outdoors. A circulating refrigerant evaporates inside to absorb room heat, gets squeezed hot by a compressor, and dumps that heat outside through condenser coils.',
+    actionChain: 'Absorb. Compress. Reject. Expand.',
+    simplifiedNote:
+      'Simplified for learning: real systems also control blower fan speed, defrost sensors, condensate drainage, air filters, and thermostat modulation.',
+    keyNumbers: [
+      { value: '200–400%', unit: 'COP', label: 'Heat efficiency', caption: 'Moves 2–4× more heat than electricity used' },
+      { value: '4', unit: 'stages', label: 'Closed loop', caption: 'Evaporator, compressor, condenser, expansion valve' },
+      { value: '50–70', unit: '°C', label: 'Hot vapor', caption: 'Refrigerant temperature leaving compressor' },
+      { value: '~40%', unit: 'RH', label: 'Dehumidifies', caption: 'Moisture condenses on cold indoor coil' },
+    ],
+    steps: [
+      {
+        number: 1,
+        actionLabel: 'Absorb',
+        title: 'Evaporator cools room air',
+        explanation:
+          'Cold low-pressure liquid refrigerant enters the indoor evaporator coil. As a fan blows warm room air across the metal fins, the refrigerant boils into a gas and carries away both heat and humidity.',
+        narration:
+          'Step one, absorb. Warm room air blows across cold indoor coils. The liquid refrigerant boils into a gas and soaks up the heat.',
+        captionLine1: 'Warm indoor air blows over cold evaporator coils.',
+        captionLine2: 'Liquid refrigerant boils and absorbs room heat.',
+        diagramTemplate: 'heat_exchange',
+        energyTone: 'cool',
+        flowLabel: 'Cold liquid absorbs indoor heat and evaporates',
+        callouts: [
+          { label: 'Warm air in', x: 24, y: 36 },
+          { label: 'Evaporator coil', x: 52, y: 50 },
+          { label: 'Cool air out', x: 78, y: 36 },
+        ],
+      },
+      {
+        number: 2,
+        actionLabel: 'Compress',
+        title: 'Compressor raises pressure',
+        explanation:
+          'The outdoor compressor squeezes that cool refrigerant gas tightly. Raising its pressure forces its temperature well above the hot summer air outside so heat can flow outward naturally.',
+        narration:
+          'Step two, compress. The compressor squeezes the refrigerant gas, sharply raising its pressure and temperature hotter than the outdoors.',
+        captionLine1: 'Compressor squeezes refrigerant gas tightly.',
+        captionLine2: 'Pressure and temperature spike hotter than outside.',
+        diagramTemplate: 'compressor_stages',
+        energyTone: 'warm',
+        flowLabel: 'Vapor compressed hotter than outdoor air',
+        callouts: [
+          { label: 'Gas inlet', x: 24, y: 40 },
+          { label: 'Compressor', x: 50, y: 50 },
+          { label: 'Hot vapor', x: 78, y: 38 },
+        ],
+      },
+      {
+        number: 3,
+        actionLabel: 'Reject',
+        title: 'Condenser dumps heat outside',
+        explanation:
+          'An outdoor fan pushes ambient air across the hot condenser coils. Because the gas inside is hotter than outside air, it releases heat outdoors and condenses back into a warm high-pressure liquid.',
+        narration:
+          'Step three, reject. Outside air blows across the hot condenser coils, dumping the room heat outdoors as the gas turns back to liquid.',
+        captionLine1: 'Outdoor fan cools the hot condenser coils.',
+        captionLine2: 'Heat escapes outside and gas becomes liquid.',
+        diagramTemplate: 'heat_exchange',
+        energyTone: 'hot',
+        flowLabel: 'Heat rejected outdoors as vapor condenses',
+        callouts: [
+          { label: 'Hot gas in', x: 24, y: 36 },
+          { label: 'Condenser fins', x: 52, y: 50 },
+          { label: 'Liquid out', x: 78, y: 36 },
+        ],
+      },
+      {
+        number: 4,
+        actionLabel: 'Expand',
+        title: 'Expansion valve drops temp',
+        explanation:
+          'The high-pressure liquid passes through a narrow expansion valve or capillary tube. The sudden pressure drop cools the refrigerant dramatically so it returns to the indoor coil ready to repeat.',
+        narration:
+          'Step four, expand. The liquid passes through a tiny valve, dropping pressure instantly so it turns freezing cold for the next loop.',
+        captionLine1: 'Narrow valve drops liquid pressure instantly.',
+        captionLine2: 'Chilled refrigerant loops back inside to repeat.',
+        diagramTemplate: 'fluid_cycle',
+        energyTone: 'cool',
+        flowLabel: 'Pressure drop chills refrigerant for repeat loop',
+        callouts: [
+          { label: 'Expansion valve', x: 30, y: 32 },
+          { label: 'Indoor coil', x: 70, y: 34 },
+          { label: 'Closed loop', x: 50, y: 70 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'espresso-machine',
+    aliases: ['espresso machine', 'espresso', 'coffee machine'],
+    title: 'Espresso Machine',
+    tagline: 'Pressure-driven coffee extraction in seconds',
+    category: 'Thermal Systems',
+    shortAnswer:
+      'An espresso machine heats water to just below boiling and drives it at about 9 bar of pressure through tightly packed, finely ground coffee. That pressure extracts oils, sugars, and aromatics into a concentrated shot topped with crema.',
+    actionChain: 'Heat. Pressurize. Extract. Pour.',
+    simplifiedNote:
+      'Simplified for learning: commercial machines also use PID temperature control, pre-infusion curves, three-way solenoid valves, and steam wands.',
+    keyNumbers: [
+      { value: '9', unit: 'bar', label: 'Brew pressure', caption: 'Roughly nine times atmospheric pressure' },
+      { value: '92–94', unit: '°C', label: 'Water temp', caption: 'Ideal extraction window below boiling' },
+      { value: '25–30', unit: 'sec', label: 'Shot time', caption: 'Typical double espresso pull duration' },
+      { value: '1:2', unit: 'ratio', label: 'Dose to yield', caption: 'Common dry coffee to liquid espresso ratio' },
+    ],
+    steps: [
+      {
+        number: 1,
+        actionLabel: 'Heat',
+        title: 'Boiler stabilizes temperature',
+        explanation:
+          'An electric boiler or thermoblock warms filtered water to 92–94 °C—hot enough to dissolve flavor compounds without scorching the coffee.',
+        narration:
+          'Step one, heat. An electric boiler brings filtered water to ninety-three degrees Celsius, hot enough to extract flavor without scorching.',
+        captionLine1: 'Boiler warms water to 92–94 °C.',
+        captionLine2: 'Steady heat prevents bitter or flat flavor.',
+        diagramTemplate: 'heat_exchange',
+        energyTone: 'warm',
+        flowLabel: 'Controlled thermal heating below boiling',
+        callouts: [
+          { label: 'Cold water', x: 24, y: 36 },
+          { label: 'Heating coil', x: 52, y: 50 },
+          { label: 'Brew water', x: 76, y: 36 },
+        ],
+      },
+      {
+        number: 2,
+        actionLabel: 'Pressurize',
+        title: 'Pump builds 9 bar',
+        explanation:
+          'A vibration or rotary pump forces hot water up toward 9 bar of pressure while an over-pressure valve prevents spikes above the target curve.',
+        narration:
+          'Step two, pressurize. A pump pushes the hot water to nine bar—nearly nine times normal air pressure—toward the coffee puck.',
+        captionLine1: 'Pump pushes water up to 9 bar pressure.',
+        captionLine2: 'Relief valve keeps pressure stable.',
+        diagramTemplate: 'compressor_stages',
+        energyTone: 'warm',
+        flowLabel: 'Water pressurized to ~9 bar for extraction',
+        callouts: [
+          { label: 'Pump inlet', x: 24, y: 42 },
+          { label: 'Pressure stage', x: 50, y: 50 },
+          { label: '9 bar exit', x: 78, y: 38 },
+        ],
+      },
+      {
+        number: 3,
+        actionLabel: 'Extract',
+        title: 'Water passes fine puck',
+        explanation:
+          'A shower screen spreads water evenly across finely ground, tamped coffee inside the portafilter. High resistance creates syrupy body and dissolves acids, sugars, and aromatic oils.',
+        narration:
+          'Step three, extract. Water pushes evenly through finely ground, tamped coffee, dissolving oils, sugars, and rich aromatics.',
+        captionLine1: 'Hot water pushes evenly through the coffee puck.',
+        captionLine2: 'Oils, acids, and sugars dissolve in balance.',
+        diagramTemplate: 'generic_flow',
+        energyTone: 'hot',
+        flowLabel: 'Even saturation through fine coffee bed',
+        callouts: [
+          { label: 'Shower screen', x: 28, y: 40 },
+          { label: 'Coffee puck', x: 50, y: 46 },
+          { label: 'Basket', x: 74, y: 40 },
+        ],
+      },
+      {
+        number: 4,
+        actionLabel: 'Pour',
+        title: 'Crema forms in cup',
+        explanation:
+          'Dissolved carbon dioxide bubbles expand as pressure drops past the basket, emulsifying coffee oils into a golden layer of crema over a 25–30 second pull.',
+        narration:
+          'Step four, pour. As pressure drops exiting the basket, dissolved gases expand into golden crema topping a balanced espresso shot.',
+        captionLine1: 'Pressure drops cleanly as coffee exits.',
+        captionLine2: 'Gas bubbles form golden crema on top.',
+        diagramTemplate: 'fluid_cycle',
+        energyTone: 'warm',
+        flowLabel: '25–30 second concentrated shot delivery',
+        callouts: [
+          { label: 'Spout', x: 32, y: 34 },
+          { label: 'Crema layer', x: 68, y: 34 },
+          { label: 'Vent release', x: 50, y: 70 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'water-cycle',
+    aliases: ['water cycle', 'hydrologic cycle'],
+    title: 'Water Cycle',
+    tagline: 'Solar heat moving Earth’s water nonstop',
+    category: 'Earth Systems',
+    shortAnswer:
+      'Sunlight warms oceans, lakes, and soil so liquid water evaporates into invisible vapor. As vapor rises and cools it condenses into clouds, falls as rain or snow, and flows back to the sea to start again.',
+    actionChain: 'Evaporate. Condense. Precipitate. Collect.',
+    simplifiedNote:
+      'Simplified for learning: real hydrology also includes plant transpiration, sublimation from ice, groundwater aquifers, and regional wind belts.',
+    keyNumbers: [
+      { value: '97%', unit: 'ocean', label: 'Saltwater share', caption: 'Portion of Earth’s water held in oceans' },
+      { value: '8–10', unit: 'days', label: 'Vapor stay', caption: 'Average atmospheric residence time' },
+      { value: '100%', unit: 'solar', label: 'Main driver', caption: 'Sunlight powers evaporation upward' },
+      { value: '3', unit: 'phases', label: 'Water states', caption: 'Liquid, vapor, and solid ice cycle' },
+    ],
+    steps: [
+      {
+        number: 1,
+        actionLabel: 'Evaporate',
+        title: 'Sun warms surface water',
+        explanation:
+          'Solar energy heats oceans, rivers, and soil, giving water molecules enough kinetic energy to break free as invisible water vapor rising into the lower atmosphere.',
+        narration:
+          'Step one, evaporate. Sunlight warms oceans and lakes, turning surface water into invisible vapor that rises into the air.',
+        captionLine1: 'Sunlight warms oceans, lakes, and soil.',
+        captionLine2: 'Liquid water turns into rising vapor.',
+        diagramTemplate: 'heat_exchange',
+        energyTone: 'warm',
+        flowLabel: 'Solar heating lifts water vapor skyward',
+        callouts: [
+          { label: 'Solar heat', x: 26, y: 36 },
+          { label: 'Vapor rise', x: 52, y: 50 },
+          { label: 'Surface water', x: 76, y: 36 },
+        ],
+      },
+      {
+        number: 2,
+        actionLabel: 'Condense',
+        title: 'Vapor cools into clouds',
+        explanation:
+          'As moist air climbs higher it expands and cools. Vapor clings to microscopic dust or salt particles, condensing back into tiny liquid droplets or ice crystals that form clouds.',
+        narration:
+          'Step two, condense. Higher up, cooler air turns that vapor back into tiny droplets around dust specks, building clouds.',
+        captionLine1: 'Rising vapor cools in higher atmosphere.',
+        captionLine2: 'Droplets gather on particles to form clouds.',
+        diagramTemplate: 'fluid_cycle',
+        energyTone: 'cool',
+        flowLabel: 'Cooling vapor condenses into cloud droplets',
+        callouts: [
+          { label: 'Cooling zone', x: 30, y: 34 },
+          { label: 'Cloud droplets', x: 70, y: 34 },
+          { label: 'Moist ascent', x: 50, y: 70 },
+        ],
+      },
+      {
+        number: 3,
+        actionLabel: 'Precipitate',
+        title: 'Gravity pulls rain down',
+        explanation:
+          'Cloud droplets collide and merge until they grow too heavy for rising air currents to suspend, falling back to Earth as rain, sleet, hail, or snow.',
+        narration:
+          'Step three, precipitate. Droplets merge until they grow too heavy to float, falling back to Earth as rain or snow.',
+        captionLine1: 'Cloud droplets collide and grow heavier.',
+        captionLine2: 'Gravity pulls them down as rain or snow.',
+        diagramTemplate: 'generic_flow',
+        energyTone: 'cool',
+        flowLabel: 'Heavy droplets fall under gravity',
+        callouts: [
+          { label: 'Cloud deck', x: 28, y: 38 },
+          { label: 'Rainfall', x: 50, y: 50 },
+          { label: 'Land surface', x: 74, y: 40 },
+        ],
+      },
+      {
+        number: 4,
+        actionLabel: 'Collect',
+        title: 'Runoff returns to oceans',
+        explanation:
+          'Rainwater soaks into underground aquifers or streams downhill across watersheds into rivers and lakes, eventually flowing back to the ocean to repeat the endless cycle.',
+        narration:
+          'Step four, collect. Water soaks into soil and runs through rivers back to the ocean, ready for sunlight to lift it again.',
+        captionLine1: 'Water feeds aquifers, rivers, and lakes.',
+        captionLine2: 'Runoff returns to the sea to restart the loop.',
+        diagramTemplate: 'fluid_cycle',
+        energyTone: 'cool',
+        flowLabel: 'Runoff and groundwater replenish oceans',
+        callouts: [
+          { label: 'River flow', x: 30, y: 34 },
+          { label: 'Ocean basin', x: 70, y: 34 },
+          { label: 'Groundwater', x: 50, y: 70 },
+        ],
+      },
+    ],
+  },
 ];
 
 function buildReelFromBlueprint(bp: StaticBlueprint, aspectRatio: AspectRatio): ReelData {

@@ -245,7 +245,7 @@ RULES:
       system_instruction: systemInstruction,
       input: `Create a verified 60-second explainer script for: "${query.trim()}"`,
       generation_config: {
-        thinking_level: 'low',
+        thinking_level: 'minimal',
       },
       response_format: {
         type: 'text',
