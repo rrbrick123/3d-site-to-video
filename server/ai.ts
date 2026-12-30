@@ -122,7 +122,7 @@ RULES:
        - actionLabel: ONE crisp verb word (e.g., "Suck", "Squeeze", "Burn", "Blow", "Heat", "Extract", "Cool").
        - title: Short plain-language step title (2 to 5 words).
        - explanation: 2 to 3 clear factual sentences for the written page below the video.
-       - narration: Spoken voiceover text for this step (STRICTLY 18 to 26 words per step so all steps fit smoothly inside ~40 seconds of natural speech!).
+       - narration: Spoken voiceover text for this step (STRICTLY 15 to 22 words per step, written in 2 short active sentences with natural pauses so it lands smoothly at ~140 words per minute like a calm cutaway documentary!).
        - captionLine1: First half of burned-in caption (max 52 characters, clean readable summary of first half of narration).
        - captionLine2: Second half of burned-in caption (max 52 characters, clean readable summary of second half of narration).
        - diagramTemplate: Choose the closest engineering cutaway schematic from:
@@ -302,7 +302,7 @@ export async function synthesizeSpeechWav(text: string): Promise<Buffer> {
             {
               type: 'speech_metadata',
               style:
-                'Warm, clear, friendly science teacher and visual explainer. Engaging, approachable, and patient, with natural emphasis on key words and an easy-to-follow conversational pace.',
+                'Calm, warm, grounded technical documentary narrator like an expert visual educator guiding you through a cutaway model. Speak at an unhurried, confident pace around 138 to 145 words per minute. Use crisp diction, gentle pitch variation, subtle emphasis on action verbs and key numbers, and brief natural breathing pauses between sentences so the listener can follow each moving part.',
             },
           ],
         },

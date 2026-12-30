@@ -221,6 +221,10 @@ export function buildClientDiagramSvg(
       const boxX = isLeft ? tx - boxW : tx - 2;
       return `
         <g>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.6">
+            <animate attributeName="r" values="6;16;6" dur="2.6s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.7;0.05;0.7" dur="2.6s" repeatCount="indefinite" />
+          </circle>
           <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#060d18" stroke="#38bdf8" stroke-width="2.2" />
           <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#38bdf8" stroke-width="1.4" opacity="0.7" />
           <rect x="${boxX.toFixed(1)}" y="${(ty - 16).toFixed(1)}" width="${boxW.toFixed(1)}" height="26" rx="4" fill="#060d18" stroke="#243c60" stroke-width="1" />
@@ -230,9 +234,13 @@ export function buildClientDiagramSvg(
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420">
+    <style>
+      .flow-anim { stroke-dasharray: 10 8; animation: flowDash 1.8s linear infinite; }
+      @keyframes flowDash { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+    </style>
     <rect width="720" height="420" fill="#060d18" />
     ${grid}
-    ${geometry(template, tone, uid.replace(/[^a-zA-Z0-9_-]/g, ''))}
+    ${geometry(template, tone, uid.replace(/[^a-zA-Z0-9_-]/g, '')).replace(/stroke-dasharray="[^"]*"/g, 'class="flow-anim"')}
     ${calloutMarkup}
     <text x="24" y="394" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="13">${esc(flowLabel)}</text>
   </svg>`;

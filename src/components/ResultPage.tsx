@@ -98,7 +98,7 @@ export function ResultPage({ reel, onTryAnother }: ResultPageProps) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       {/* Header Row */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#1c3152] pb-8">
+      <div className="animate-fade-slide-up flex flex-wrap items-end justify-between gap-4 border-b border-[#1c3152] pb-8">
         <div>
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
             <span className="text-sky-400">{reel.category}</span>
@@ -126,7 +126,7 @@ export function ResultPage({ reel, onTryAnother }: ResultPageProps) {
       </div>
 
       {/* Main Media + Summary Grid */}
-      <section className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+      <section className="animate-fade-slide-up mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
         {/* Video Player Column */}
         <div className={isVertical ? 'lg:col-span-5' : 'lg:col-span-7'}>
           {reel.staticMode ? (
@@ -316,10 +316,10 @@ export function ResultPage({ reel, onTryAnother }: ResultPageProps) {
             return (
               <li
                 key={step.number}
-                className={`grid grid-cols-1 items-center gap-6 rounded-2xl border p-5 transition-colors sm:p-7 lg:grid-cols-12 ${
+                className={`animate-fade-slide-up grid grid-cols-1 items-center gap-6 rounded-2xl border p-5 transition-all duration-300 sm:p-7 lg:grid-cols-12 ${
                   isActive
-                    ? 'border-sky-400/70 bg-[#0d1c34]'
-                    : 'border-[#1c3152] bg-[#0b1628]'
+                    ? 'border-sky-400/70 bg-[#0d1c34] shadow-[0_0_24px_rgba(56,189,248,0.12)]'
+                    : 'border-[#1c3152] bg-[#0b1628] hover:border-[#2a4978]'
                 }`}
               >
                 <div className="lg:col-span-5">

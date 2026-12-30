@@ -52,12 +52,28 @@ body {
   }
 }
 
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-progress-indeterminate {
   animation: subtleProgressSlide 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-progress-indeterminate {
+  .animate-progress-indeterminate,
+  .animate-fade-slide-up {
     animation: none;
   }
   html {

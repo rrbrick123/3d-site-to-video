@@ -96,11 +96,12 @@ export async function assembleMp4Reel(
       const rawDur = await probeDurationSeconds(rawWavPath);
 
       const filters: string[] = [];
-      if (rawDur > segDur - 0.15 && rawDur > 0) {
-        const neededRatio = Math.min(1.38, rawDur / Math.max(1.0, segDur - 0.15));
+      if (rawDur > segDur - 0.25 && rawDur > 0) {
+        const neededRatio = Math.min(1.18, rawDur / Math.max(1.0, segDur - 0.25));
         filters.push(`atempo=${neededRatio.toFixed(4)}`);
       }
-      filters.push('adelay=120|120');
+      filters.push('loudnorm=I=-16:TP=-1.5:LRA=11');
+      filters.push('adelay=180|180');
       filters.push(`apad=whole_dur=${segDur.toFixed(3)}`);
 
       await execFileAsync('ffmpeg', [
@@ -138,7 +139,9 @@ export async function assembleMp4Reel(
       ]);
     }
 
-    // 2. Render visual segment (supports 2 caption beats cleanly!)
+    // 2. Render visual segment with subtle Ken Burns motion & smooth fade (supports 2 caption beats cleanly!)
+    const zoomFrames = Math.max(15, Math.round(segDur * 15));
+    const zoomFilter = `zoompan=z='min(1.028,1.0+${(0.026 / zoomFrames).toFixed(6)}*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${width}x${height}:fps=15`;
     if (scene.imagePaths.length >= 2) {
       const half = segDur / 2;
       const half1 = Number(half.toFixed(3));
@@ -165,7 +168,7 @@ export async function assembleMp4Reel(
         '-i',
         segAudioPath,
         '-filter_complex',
-        `[0:v][1:v]concat=n=2:v=1:a=0,format=yuv420p,fade=t=in:st=0:d=0.22,fade=t=out:st=${fadeOutStart}:d=0.22[v]`,
+        `[0:v][1:v]concat=n=2:v=1:a=0,${zoomFilter},format=yuv420p,fade=t=in:st=0:d=0.22,fade=t=out:st=${fadeOutStart}:d=0.22[v]`,
         '-map',
         '[v]',
         '-map',
@@ -187,6 +190,7 @@ export async function assembleMp4Reel(
       ]);
     } else {
       const fadeOutStart = Math.max(0.2, segDur - 0.25).toFixed(3);
+      const gentleZoom = `zoompan=z='min(1.034,1.0+${(0.032 / zoomFrames).toFixed(6)}*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${width}x${height}:fps=15`;
       await execFileAsync('ffmpeg', [
         '-y',
         '-loop',
@@ -200,7 +204,7 @@ export async function assembleMp4Reel(
         '-i',
         segAudioPath,
         '-vf',
-        `format=yuv420p,fade=t=in:st=0:d=0.25,fade=t=out:st=${fadeOutStart}:d=0.25`,
+        `${gentleZoom},format=yuv420p,fade=t=in:st=0:d=0.25,fade=t=out:st=${fadeOutStart}:d=0.25`,
         '-t',
         segDur.toFixed(3),
         '-c:v',
