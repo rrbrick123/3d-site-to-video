@@ -1,0 +1,6 @@
+{
+  "name": "Process Reel",
+  "description": "Enter any machine or process to get a clear, accurate 60-second explainer video with step-by-step diagrams, captions, and voiceover.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
