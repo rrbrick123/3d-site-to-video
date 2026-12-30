@@ -39,7 +39,15 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Production build
+## Publish to GitHub Pages (free static webpage link)
+
+GitHub Pages hosts static HTML/CSS/JS files only (no Node server or secret keys). This repo includes a ready-made workflow at `.github/workflows/deploy-pages.yml` and a static mode (`npm run build:pages`) with all 6 flagship machines, interactive animated canvas playback, browser voiceover, and video download.
+
+1. Push this project to a GitHub repository (branch `main`).
+2. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Wait about 1 minute for the **Deploy Process Reel to GitHub Pages** action to finish—your live link will appear at `https://<your-username>.github.io/<repo-name>/`.
+
+## Production build (full-stack with live AI + FFmpeg MP4)
 
 ```bash
 npm run build

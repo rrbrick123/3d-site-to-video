@@ -1,4 +1,10 @@
 import type { ExampleMachine } from '../types/reel';
+import jetEngineImg from '../assets/images/example_jet_engine_1798606749241.jpg';
+import v8EngineImg from '../assets/images/example_v8_engine_1798606750335.jpg';
+import turbochargerImg from '../assets/images/example_turbocharger_1798606749849.jpg';
+import escalatorImg from '../assets/images/example_escalator_1798606749519.jpg';
+import ledImg from '../assets/images/example_led_1798606748970.jpg';
+import fusionReactorImg from '../assets/images/example_fusion_reactor_1798606753269.jpg';
 
 export const EXAMPLE_MACHINES: ExampleMachine[] = [
   {
@@ -12,7 +18,7 @@ export const EXAMPLE_MACHINES: ExampleMachine[] = [
     primaryStatValue: '1,600',
     primaryStatUnit: '°C',
     primaryStatCaption: 'Peak turbine inlet temperature',
-    imageUrl: '/src/assets/images/example_jet_engine_1798606749241.jpg',
+    imageUrl: jetEngineImg,
   },
   {
     id: 'v8-engine',
@@ -25,7 +31,7 @@ export const EXAMPLE_MACHINES: ExampleMachine[] = [
     primaryStatValue: '4',
     primaryStatUnit: 'per rev',
     primaryStatCaption: 'Power strokes every two crank turns (8 total)',
-    imageUrl: '/src/assets/images/example_v8_engine_1798606750335.jpg',
+    imageUrl: v8EngineImg,
   },
   {
     id: 'turbocharger',
@@ -38,7 +44,7 @@ export const EXAMPLE_MACHINES: ExampleMachine[] = [
     primaryStatValue: '150,000',
     primaryStatUnit: 'RPM',
     primaryStatCaption: 'Typical peak shaft rotation speed',
-    imageUrl: '/src/assets/images/example_turbocharger_1798606749849.jpg',
+    imageUrl: turbochargerImg,
   },
   {
     id: 'escalator',
@@ -51,7 +57,7 @@ export const EXAMPLE_MACHINES: ExampleMachine[] = [
     primaryStatValue: '0.5',
     primaryStatUnit: 'm/s',
     primaryStatCaption: 'Standard passenger travel speed',
-    imageUrl: '/src/assets/images/example_escalator_1798606749519.jpg',
+    imageUrl: escalatorImg,
   },
   {
     id: 'led',
@@ -64,7 +70,7 @@ export const EXAMPLE_MACHINES: ExampleMachine[] = [
     primaryStatValue: '80–150',
     primaryStatUnit: 'lm/W',
     primaryStatCaption: 'Typical modern white LED efficacy',
-    imageUrl: '/src/assets/images/example_led_1798606748970.jpg',
+    imageUrl: ledImg,
   },
   {
     id: 'fusion-reactor',
@@ -77,20 +83,20 @@ export const EXAMPLE_MACHINES: ExampleMachine[] = [
     primaryStatValue: '150M',
     primaryStatUnit: '°C',
     primaryStatCaption: 'Target core plasma temperature',
-    imageUrl: '/src/assets/images/example_fusion_reactor_1798606753269.jpg',
+    imageUrl: fusionReactorImg,
   },
 ];
 
 export const HERO_IMAGE_MAP: Record<string, string> = {
-  'jet engine': '/src/assets/images/example_jet_engine_1798606749241.jpg',
-  'turbofan': '/src/assets/images/example_jet_engine_1798606749241.jpg',
-  'v8 engine': '/src/assets/images/example_v8_engine_1798606750335.jpg',
-  'v8': '/src/assets/images/example_v8_engine_1798606750335.jpg',
-  'turbocharger': '/src/assets/images/example_turbocharger_1798606749849.jpg',
-  'turbo': '/src/assets/images/example_turbocharger_1798606749849.jpg',
-  'escalator': '/src/assets/images/example_escalator_1798606749519.jpg',
-  'led': '/src/assets/images/example_led_1798606748970.jpg',
-  'light emitting diode': '/src/assets/images/example_led_1798606748970.jpg',
-  'fusion reactor': '/src/assets/images/example_fusion_reactor_1798606753269.jpg',
-  'tokamak': '/src/assets/images/example_fusion_reactor_1798606753269.jpg',
+  'jet engine': jetEngineImg,
+  turbofan: jetEngineImg,
+  'v8 engine': v8EngineImg,
+  v8: v8EngineImg,
+  turbocharger: turbochargerImg,
+  turbo: turbochargerImg,
+  escalator: escalatorImg,
+  led: ledImg,
+  'light emitting diode': ledImg,
+  'fusion reactor': fusionReactorImg,
+  tokamak: fusionReactorImg,
 };

@@ -82,6 +82,7 @@ export interface ReelData {
   downloadUrl: string;
   voiceoverIncluded: boolean;
   heroImageUrl?: string;
+  staticMode?: boolean;
 }
 
 export interface JobStatusResponse {

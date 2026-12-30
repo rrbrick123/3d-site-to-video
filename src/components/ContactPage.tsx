@@ -22,6 +22,12 @@ export function ContactPage({ onGenerateNow }: ContactPageProps) {
     }
 
     setSubmitting(true);
+    if (import.meta.env.VITE_STATIC_PAGES === 'true') {
+      setSubmittedName(machineName.trim());
+      setSubmitting(false);
+      return;
+    }
+
     try {
       const res = await fetch('/api/suggestions', {
         method: 'POST',

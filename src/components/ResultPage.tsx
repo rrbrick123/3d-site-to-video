@@ -9,6 +9,7 @@ import {
   Info,
 } from 'lucide-react';
 import type { ReelData } from '../types/reel';
+import { StaticCanvasPlayer } from './StaticCanvasPlayer';
 
 interface ResultPageProps {
   reel: ReelData;
@@ -28,11 +29,14 @@ export function ResultPage({ reel, onTryAnother }: ResultPageProps) {
   const [isMuted, setIsMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(reel.durationSeconds);
+  const [staticSeek, setStaticSeek] = useState<{ time: number; seq: number } | null>(null);
+  const seekSeqRef = useRef(0);
 
   useEffect(() => {
     setIsPlaying(false);
     setCurrentTime(0);
     setDuration(reel.durationSeconds);
+    setStaticSeek(null);
   }, [reel.id, reel.durationSeconds]);
 
   const togglePlay = async () => {
@@ -66,6 +70,13 @@ export function ResultPage({ reel, onTryAnother }: ResultPageProps) {
   };
 
   const handleJumpToStep = async (startTime: number) => {
+    if (reel.staticMode) {
+      seekSeqRef.current += 1;
+      setCurrentTime(startTime);
+      setStaticSeek({ time: startTime, seq: seekSeqRef.current });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const v = videoRef.current;
     if (!v) return;
     v.currentTime = startTime;
@@ -118,90 +129,98 @@ export function ResultPage({ reel, onTryAnother }: ResultPageProps) {
       <section className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
         {/* Video Player Column */}
         <div className={isVertical ? 'lg:col-span-5' : 'lg:col-span-7'}>
-          <div className="overflow-hidden rounded-2xl border border-[#1c3152] bg-[#0b1628]">
-            <div
-              className={`relative mx-auto w-full bg-[#060d18] ${
-                isVertical ? 'aspect-[9/16] max-h-[640px]' : 'aspect-video'
-              }`}
-            >
-              <video
-                ref={videoRef}
-                src={reel.videoUrl}
-                playsInline
-                preload="metadata"
-                onClick={togglePlay}
-                onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-                onLoadedMetadata={(e) => {
-                  if (Number.isFinite(e.currentTarget.duration) && e.currentTarget.duration > 0) {
-                    setDuration(e.currentTarget.duration);
-                  }
-                }}
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
-                className="h-full w-full cursor-pointer object-contain"
-              />
-            </div>
-
-            {/* Player Controls Bar */}
-            <div className="border-t border-[#1c3152] p-4">
-              <div className="flex items-center gap-3">
-                <input
-                  type="range"
-                  aria-label="Video playback position"
-                  min={0}
-                  max={duration || reel.durationSeconds}
-                  step={0.1}
-                  value={currentTime}
-                  onChange={(e) => handleSeek(parseFloat(e.target.value))}
-                  className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-[#1a2f4f] accent-sky-400"
+          {reel.staticMode ? (
+            <StaticCanvasPlayer
+              reel={reel}
+              seekTarget={staticSeek}
+              onTimeUpdate={setCurrentTime}
+            />
+          ) : (
+            <div className="overflow-hidden rounded-2xl border border-[#1c3152] bg-[#0b1628]">
+              <div
+                className={`relative mx-auto w-full bg-[#060d18] ${
+                  isVertical ? 'aspect-[9/16] max-h-[640px]' : 'aspect-video'
+                }`}
+              >
+                <video
+                  ref={videoRef}
+                  src={reel.videoUrl}
+                  playsInline
+                  preload="metadata"
+                  onClick={togglePlay}
+                  onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                  onLoadedMetadata={(e) => {
+                    if (Number.isFinite(e.currentTarget.duration) && e.currentTarget.duration > 0) {
+                      setDuration(e.currentTarget.duration);
+                    }
+                  }}
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onEnded={() => setIsPlaying(false)}
+                  className="h-full w-full cursor-pointer object-contain"
                 />
-                <span className="w-20 shrink-0 text-right font-mono text-xs tabular-nums text-slate-300">
-                  {formatTime(currentTime)} / {formatTime(duration)}
-                </span>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={togglePlay}
-                    className="inline-flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg bg-sky-400 px-4 text-sm font-semibold text-[#060d18] transition-colors hover:bg-sky-300"
-                  >
-                    {isPlaying ? (
-                      <>
-                        <Pause className="h-4 w-4 fill-current" />
-                        <span>Pause</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="h-4 w-4 fill-current" />
-                        <span>Play</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                    onClick={toggleMute}
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#243d63] text-slate-200 transition-colors hover:border-sky-400/60 hover:text-white"
-                  >
-                    {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-                  </button>
+              {/* Player Controls Bar */}
+              <div className="border-t border-[#1c3152] p-4">
+                <div className="flex items-center gap-3">
+                  <input
+                    type="range"
+                    aria-label="Video playback position"
+                    min={0}
+                    max={duration || reel.durationSeconds}
+                    step={0.1}
+                    value={currentTime}
+                    onChange={(e) => handleSeek(parseFloat(e.target.value))}
+                    className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-[#1a2f4f] accent-sky-400"
+                  />
+                  <span className="w-20 shrink-0 text-right font-mono text-xs tabular-nums text-slate-300">
+                    {formatTime(currentTime)} / {formatTime(duration)}
+                  </span>
                 </div>
 
-                <a
-                  href={reel.downloadUrl}
-                  download
-                  className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-[#243d63] bg-[#102038] px-4 text-sm font-medium text-white transition-colors hover:border-sky-400/70 hover:bg-[#162d4f]"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>Download MP4</span>
-                </a>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={togglePlay}
+                      className="inline-flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg bg-sky-400 px-4 text-sm font-semibold text-[#060d18] transition-colors hover:bg-sky-300"
+                    >
+                      {isPlaying ? (
+                        <>
+                          <Pause className="h-4 w-4 fill-current" />
+                          <span>Pause</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="h-4 w-4 fill-current" />
+                          <span>Play</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                      onClick={toggleMute}
+                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#243d63] text-slate-200 transition-colors hover:border-sky-400/60 hover:text-white"
+                    >
+                      {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                    </button>
+                  </div>
+
+                  <a
+                    href={reel.downloadUrl}
+                    download
+                    className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-[#243d63] bg-[#102038] px-4 text-sm font-medium text-white transition-colors hover:border-sky-400/70 hover:bg-[#162d4f]"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Download MP4</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Simplified for learning note */}
           <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#1c3152] bg-[#081222] px-4 py-3 text-xs leading-relaxed text-slate-300">

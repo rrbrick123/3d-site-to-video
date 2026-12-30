@@ -11,7 +11,10 @@ import { ResultPage } from './components/ResultPage';
 import { ExamplesPage } from './components/ExamplesPage';
 import { AboutPage } from './components/AboutPage';
 import { ContactPage } from './components/ContactPage';
+import { findStaticReel, STATIC_SUGGESTIONS } from './data/staticReels';
 import type { AppPage, AspectRatio, JobStatusResponse, ReelData } from './types/reel';
+
+const IS_STATIC_PAGES = import.meta.env.VITE_STATIC_PAGES === 'true';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>('home');
@@ -136,6 +139,59 @@ export default function App() {
         ],
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (IS_STATIC_PAGES) {
+        const staticReel = findStaticReel(target, aspectRatio);
+        if (!staticReel) {
+          setJobStatus({
+            jobId: 'static-unrecognized',
+            status: 'unrecognized',
+            stage: 'research',
+            stageLabel: 'Researching the process',
+            overallProgress: 100,
+            stages: [
+              { id: 'research', label: 'Researching the process', progress: 100, status: 'error' },
+            ],
+            errorMessage: `This static GitHub Pages edition includes six full interactive explainers offline. Custom AI video generation for "${target}" runs on the full-stack server version.`,
+            suggestions: STATIC_SUGGESTIONS,
+          });
+          setIsGenerating(false);
+          return;
+        }
+
+        const stageOrder: Array<{ id: JobStatusResponse['stage']; label: string; pct: number }> = [
+          { id: 'research', label: 'Researching the process', pct: 22 },
+          { id: 'script', label: 'Writing a 60-second script split into 4 to 6 steps', pct: 44 },
+          { id: 'visuals', label: 'Creating visuals for each step', pct: 68 },
+          { id: 'voiceover', label: 'Adding voiceover and captions', pct: 86 },
+          { id: 'render', label: 'Rendering the video', pct: 100 },
+        ];
+
+        for (let i = 0; i < stageOrder.length; i++) {
+          const cur = stageOrder[i];
+          setJobStatus({
+            jobId: staticReel.id,
+            status: 'running',
+            stage: cur.id,
+            stageLabel: cur.label,
+            overallProgress: cur.pct,
+            stages: stageOrder.map((st, idx) => ({
+              id: st.id,
+              label: st.label,
+              progress: idx < i ? 100 : idx === i ? 65 : 0,
+              status: idx < i ? 'done' : idx === i ? 'active' : 'pending',
+            })),
+          });
+          await new Promise((r) => setTimeout(r, 280));
+        }
+
+        setCompletedReel(staticReel);
+        setIsGenerating(false);
+        setJobStatus(null);
+        setCurrentPage('result');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
 
       try {
         const res = await fetch('/api/reels', {
